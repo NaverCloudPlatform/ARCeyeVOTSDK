@@ -48,6 +48,15 @@ namespace ARCeye.VOT
         [DllImport(dll)]
         public static extern bool RequestNative(ref NativeVOTFrame votFrame);
 
+        //
+        //  Config
+        //
+        [DllImport(dll)]
+        public static extern int GetPoseFilterCapacityNative();
+
+        [DllImport(dll)]
+        public static extern void SetPoseFilterCapacityNative(int capacity);
+
 
         //
         //  Network

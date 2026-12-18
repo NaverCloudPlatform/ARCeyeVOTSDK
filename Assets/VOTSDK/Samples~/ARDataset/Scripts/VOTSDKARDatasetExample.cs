@@ -23,6 +23,7 @@ namespace ARCeye.VOT.Samples.ARDataset
         public GameObject m_LogPanel;
         public Text m_RequestText;
         public Text m_ResponseText;
+        public Text m_PoseFilterCapacityText;
 
 
         private void Start()
@@ -104,6 +105,13 @@ namespace ARCeye.VOT.Samples.ARDataset
             }
         }
 
+        public void ChangePoseFilterCapacity(float value)
+        {
+            int capacity = Mathf.RoundToInt(value);
+
+            m_PoseFilterCapacityText.text = capacity.ToString();
+            m_VOTSDKManager.SetPoseFilterCapacity(capacity);
+        }
 
         public void StartVOT()
         {

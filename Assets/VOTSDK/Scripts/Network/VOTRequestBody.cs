@@ -2,6 +2,7 @@ using System;
 using System.Text;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using UnityEngine;
 
 namespace ARCeye.VOT
@@ -80,14 +81,25 @@ namespace ARCeye.VOT
 
         public static VOTRequestBody Create(ARCeye.VOT.RequestVOTInfo requestInfo)
         {
-            if (IsARCeyeURL(requestInfo.invokeUrl))
+            VOTRequestBody body = IsARCeyeURL(requestInfo.invokeUrl)
+                ? CreateARCeyeRequest(requestInfo)
+                : CreateLABSRequest(requestInfo);
+
+            // VOTRequestEventData가 timestamp 필드를 그대로 복사하므로 두 분기 모두 같은 값을 채운다.
+            body.timestamp = ParseTimestamp(requestInfo.timestamp);
+            return body;
+        }
+
+        private static long ParseTimestamp(string value)
+        {
+            if (long.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out long ts))
             {
-                return CreateARCeyeRequest(requestInfo);
+                return ts;
             }
-            else
-            {
-                return CreateLABSRequest(requestInfo);
-            }
+
+            // 요청 자체는 계속 보내야 하므로 파싱에 실패하면 예외 대신 경고를 남기고 0을 반환한다.
+            Debug.LogWarning("[VOTRequestBody] ParseTimestamp - invalid timestamp: " + value);
+            return 0;
         }
 
         private static bool IsARCeyeURL(string url)

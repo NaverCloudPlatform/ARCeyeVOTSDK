@@ -8,7 +8,7 @@ namespace ARCeye.VOT
 {
     public class VOTSDKManager : MonoBehaviour
     {
-        private const string PACKAGE_VERSION = "0.10.0";
+        private const string PACKAGE_VERSION = "0.11.0";
 
         private static VOTSDKManager s_Instance;
         private Transform m_ARCamera;
@@ -178,6 +178,35 @@ namespace ARCeye.VOT
         {
             IntPtr strPtr = NativeBridge.GetVersionNative();
             return Marshal.PtrToStringAnsi(strPtr);
+        }
+
+
+        public void SetPoseFilterCapacity(int capacity)
+        {
+            if (!IsInitialized)
+            {
+                Debug.LogError("[VOTManager] VOTManager isn't initialized!");
+                return;
+            }
+
+            int prevCapacity = GetPoseFilterCapacity();
+            if (prevCapacity == capacity)
+            {
+                return;
+            }
+
+            NativeBridge.SetPoseFilterCapacityNative(capacity);
+        }
+
+        public int GetPoseFilterCapacity()
+        {
+            if (!IsInitialized)
+            {
+                Debug.LogError("[VOTManager] VOTManager isn't initialized!");
+                return -1;
+            }
+
+            return NativeBridge.GetPoseFilterCapacityNative();
         }
 
 
